@@ -448,7 +448,10 @@ header .inline-credits {
   /* Desktop scroll distance per caption box while the photo stays pinned */
   --caption-scroll: 150vh;
   /* Desktop scroll distance per frame in an .action stop-motion sequence */
-  --frame-scroll: 35vh;
+  --frame-scroll: 15vh;
+  /* Strip between back-to-back photos on desktop (caption bg, flattened onto white) */
+  --strip-color: #262626;
+  --strip-size: 30px;
   /* Length of the .zoom zoom-in / zoom-out animation */
   --zoom-duration: 3s;
 }
@@ -475,9 +478,9 @@ header .inline-credits {
     margin: auto;
   }
 
-  /* Merged .action photos stack on mobile */
+  /* No stop motion here: only show the first of the merged .action photos */
   .image .image-stage img + img {
-    margin-top: 8px;
+    display: none;
   }
 
   .image .text-container {
@@ -519,6 +522,25 @@ header .inline-credits {
     /* Photo stays pinned for --caption-scroll per caption box (--captions is set in image.html) */
     height: calc(100vh + var(--captions, 1) * var(--caption-scroll));
     margin: 30px 0 25px;
+  }
+
+  /* Back-to-back photos (and cover -> first photo): dark strip instead of a white gap */
+  .cover {
+    margin-bottom: 0;
+  }
+
+  .cover-caption:empty {
+    display: none;
+  }
+
+  .story > .image:first-child,
+  .image + .image {
+    margin-top: 0;
+    border-top: var(--strip-size) solid var(--strip-color);
+  }
+
+  .image:has(+ .image) {
+    margin-bottom: 0;
     font-family: var(--georgia);
     line-height: 1.3;
   }
@@ -599,6 +621,22 @@ header .inline-credits {
     --hold: calc(var(--frames, 1) * var(--frame-scroll));
   }
 
+  /* Action caption: wide box centered near the bottom of the screen. It
+     scrolls up normally, then holds there (instead of the middle) */
+  .image.action .image-caption-container {
+    left: 0;
+    right: 0;
+    width: min(1200px, 85vw);
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .image.action .caption-slot {
+    align-items: flex-end;
+    padding-bottom: 5vh;
+    box-sizing: border-box;
+  }
+
   .image.action .image-stage img:not(.is-active) {
     visibility: hidden;
   }
@@ -624,7 +662,6 @@ header .inline-credits {
   .image .image-caption-container .image-caption-text {
     background: rgba(0, 0, 0, 0.7);
     color: #b9d9eb;
-    border: 3px solid #b9d9eb;
     padding: 18px 20px;
     margin: 0;
     font-size: 1.175rem;
