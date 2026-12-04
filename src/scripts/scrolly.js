@@ -42,8 +42,9 @@ function measure(el) {
   const caption = el.querySelector('.image-caption-container');
   const vh = window.innerHeight;
   return {
-    // The caption reaches the middle of the screen when s = vh / 2
-    s: -el.getBoundingClientRect().top - vh / 2,
+    // The caption reaches the middle of the screen when s = 0. Measured from
+    // inside the top border (the dark strip) to match where the CSS sticks it.
+    s: -(el.getBoundingClientRect().top + el.clientTop) - vh / 2,
     hold: caption ? caption.offsetHeight - vh : vh,
   };
 }
